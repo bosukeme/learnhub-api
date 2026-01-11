@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:8000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY4MDg0Njk3LCJpYXQiOjE3NjgwODQzOTcsImp0aSI6ImU4ZDBmZDYzMmQzZTRlMjBhNDA4ZTE2YTlkZThhNGY5IiwidXNlcl9pZCI6IjEifQ.roRXpAN0B7UQ5YWWeV5daJByo6J9LbaheNvskw73zM8
+@lessonsId = 1
+
+GET {{baseUrl}}/api/lessons/ HTTP/1.1
+Content-Type: application/json
+
+###
+
+POST {{baseUrl}}/api/lessons/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Intro to Cyber Security",
+  "content": "A brief intro to CS",
+  "order": 1,
+  "module": 1
+}
+
+###
+
+GET {{baseUrl}}/api/lessons/{{lessonsId}}/ HTTP/1.1
+Content-Type: application/json
+
+###
+PUT {{baseUrl}}/api/lessons/{{lessonsId}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Intro to Cyber Security updated",
+  "content": "A brief intro to CS simplified",
+  "order": 1,
+  "module": 1
+}
+
+###
+
+DELETE {{baseUrl}}/api/lessons/{{lessonsId}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
